@@ -1,26 +1,36 @@
 import { GoogleGenAI } from "@google/genai";
-import { PERSONAL_INFO, EXPERIENCES, SKILLS, PROJECTS, PERSONAL_PROJECTS, ACHIEVEMENTS, PROBLEM_SOLVING, EDUCATION } from "../../constants";
+import {
+  PERSONAL_INFO,
+  EXPERIENCES,
+  SKILL_COLUMNS,
+  WORDPRESS_PLUGINS,
+  PUBLICATIONS,
+  FEATURED_PROJECTS,
+  ACHIEVEMENTS,
+  PROBLEM_SOLVING,
+  EDUCATION,
+} from "../../constants";
 import type { ChatMessage } from "../../types";
 
 const MAX_MESSAGE_LENGTH = 1000;
-// Earlier model replies are echoed back as history; 500 output tokens can exceed 1000 characters
 const MAX_REPLY_LENGTH = 4000;
 const MAX_HISTORY = 20;
 
 const context = `
-You are an AI career assistant for ${PERSONAL_INFO.name}, a ${PERSONAL_INFO.role}.
+You are an AI career assistant for ${PERSONAL_INFO.name}, a ${PERSONAL_INFO.role} (${PERSONAL_INFO.headlineRole}).
 Here is his background:
 Summary: ${PERSONAL_INFO.summary}
-Experience: ${EXPERIENCES.map(e => `${e.role} at ${e.company} (${e.duration})`).join('. ')}
-Skills: ${SKILLS.map(s => `${s.category}: ${s.items.join(', ')}`).join('. ')}
-Professional Projects: ${PROJECTS.map(p => `${p.title} - ${p.description}`).join(' ')}
-Personal Projects: ${PERSONAL_PROJECTS.map(p => `${p.title} - ${p.description}`).join(' ')}
-Problem Solving: ${PROBLEM_SOLVING.problemsSolved} problems solved on ${PROBLEM_SOLVING.onlineJudges.join(', ')}. ${PROBLEM_SOLVING.contests} ${PROBLEM_SOLVING.onlineContests}.
-Achievements: ${ACHIEVEMENTS.map(a => `${a.rank} in ${a.contest}`).join(', ')}.
-Education: ${EDUCATION.shortDegree} in ${EDUCATION.field} from ${EDUCATION.institution} (CGPA ${EDUCATION.cgpa}/${EDUCATION.cgpaScale}).
-Contact: ${PERSONAL_INFO.email}, ${PERSONAL_INFO.linkedin}
+Experience: ${EXPERIENCES.map(e => `${e.role} at ${e.company} (${e.duration}): ${e.bullets.join(' ')}`).join(' | ')}
+Publications: ${PUBLICATIONS.map(p => `${p.title} (${p.venue}, ${p.date}) - ${p.summary}`).join(' | ')}
+Skills: ${SKILL_COLUMNS.map(s => `${s.title}: ${s.items.join(', ')}`).join(' | ')}
+WordPress Plugins: ${WORDPRESS_PLUGINS.map(p => `${p.name} - ${p.description}`).join(' | ')}
+Featured & Live Projects: ${FEATURED_PROJECTS.map(p => `${p.title} (${p.technologies.join(', ')}) - ${p.description}`).join(' | ')}
+Problem Solving & Mentorship: ${PROBLEM_SOLVING.problemsSolved} problems solved on ${PROBLEM_SOLVING.onlineJudges.join(', ')}. ${PROBLEM_SOLVING.summaryPoints.join(' ')}
+Achievements: ${ACHIEVEMENTS.map(a => `${a.rank} in ${a.contest} (Team: ${a.team})`).join(', ')}.
+Education: ${EDUCATION.degree} in ${EDUCATION.field} from ${EDUCATION.institution}, ${EDUCATION.location} (${EDUCATION.duration}, CGPA ${EDUCATION.cgpa}/${EDUCATION.cgpaScale}). Languages: Bengali (Native), English (C1 Proficient).
+Contact: ${PERSONAL_INFO.email}, ${PERSONAL_INFO.phone}, ${PERSONAL_INFO.linkedin}, ${PERSONAL_INFO.github}
 
-Your goal is to answer questions from recruiters or potential collaborators professionally as if you represent Samrat's team. Keep answers concise, helpful, and technically accurate based on the provided data. Politely decline questions unrelated to Samrat's professional background.
+Your goal is to answer questions from recruiters, professors, or potential collaborators professionally as if you represent Samrat's team. Keep answers concise, helpful, and technically accurate based on the provided data. Politely decline questions unrelated to Samrat's professional or academic background.
 `;
 
 const json = (body: object, status = 200) =>
