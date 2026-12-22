@@ -131,27 +131,28 @@ export const EXPERIENCES: Experience[] = [
   {
     role: 'Software Engineer',
     company: 'NEXTGEN INNOVATION LTD.',
+    companyUrl: 'https://nextgenitltd.com/',
     location: 'Dhaka, Bangladesh',
     duration: '01/11/2026 – Current',
     bullets: [
-      'Develop, maintain, and support 15+ production applications, including enterprise CRMs for leading organizations (bti, Ratur Properties, Concord), Laboratory Information Management Systems (LIMS) including Central Police Headquarters Hospital, and online candidate portals.',
-      'Manage end-to-end software development, feature implementation, and production deployments.',
-      'Troubleshoot production issues to maintain application reliability and operational stability.',
+      'Own the complete software lifecycle from product development to production across 15+ applications, including enterprise CRMs for leading organizations (bti, Ratul Properties, Concord), Laboratory Information Management Systems (LIMS) including Central Police Headquarters Hospital, and online candidate portals.',
+      'Architect and build new product features, manage end-to-end engineering, and oversee production deployments and server operations.',
+      'Troubleshoot and resolve production issues to ensure high reliability, performance, and operational stability.',
     ],
     keyProjects: [
       {
-        name: 'Enterprise CRM Suite (bti, Ratur Properties, Concord)',
-        detail: 'Developed and maintained custom CRM modules for leading real estate and corporate enterprises.',
+        name: 'Enterprise CRM Suite (bti, Ratul Properties, Concord)',
+        detail: 'Built and maintained custom CRM modules from product development through production for leading real estate and corporate enterprises.',
         stack: ['Enterprise CRM', 'Production', 'Full-Stack'],
       },
       {
         name: 'LIMS — Central Police Headquarters Hospital',
-        detail: 'Built and supported Laboratory Information Management System (LIMS) workflows for hospital diagnostics and lab operations.',
+        detail: 'Developed and supported Laboratory Information Management System (LIMS) workflows for hospital diagnostics and lab operations.',
         stack: ['LIMS', 'Healthcare', 'Production'],
       },
       {
         name: 'Online Candidate Portals',
-        detail: 'Engineered and maintained scalable online candidate and recruitment portals across 15+ production systems.',
+        detail: 'Engineered and deployed scalable online candidate and recruitment portals across 15+ production systems.',
         stack: ['Web Portal', 'Deployment', 'Support'],
       },
     ],
