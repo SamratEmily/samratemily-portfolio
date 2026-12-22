@@ -316,8 +316,8 @@ export const FEATURED_PROJECTS: Project[] = [
       'Laravel backend managing double-entry style personal and friend account balances.',
       'React + Tailwind CSS interface for instant transaction logging and payment history filtering.',
     ],
-    link: 'https://lenden.garibecho.com/',
-    domain: 'lenden.garibecho.com',
+    link: 'https://lenden.samratemily.com/',
+    domain: 'lenden.samratemily.com',
     accent: 'teal',
   },
   {
