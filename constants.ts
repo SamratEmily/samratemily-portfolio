@@ -24,10 +24,13 @@ export const PERSONAL_INFO = {
   linkedin: 'https://linkedin.com/in/samrat-hossen',
   linkedinHandle: 'Samrat Hossen',
   wpOrgSearch: 'https://wordpress.org/plugins/search/samrat/',
-  portfolioUrl: 'https://samratemily.netlify.app/',
+  portfolioUrl: 'https://samratemily.com/',
   coverPhoto: '/assets/cover-photo.jpg',
+  heroPortrait: '/assets/hero-portrait.png',
   resume: '/assets/Samrat_Hossen.pdf',
   certificate: '/assets/BSC_Certificate.pdf',
+  heroTagline:
+    'I build scalable Laravel & React web apps, WooCommerce & Dokan plugins, and AI-powered systems.',
   summary:
     'Computer Science and Engineering graduate (CGPA 3.71/4.00) and Full-Stack Software Engineer building production Laravel, React, Inertia.js, and WordPress/WooCommerce systems. Co-author of an IEEE SPICSCON 2026 accepted research paper on Deep Learning & Computer Vision.',
   availabilityNote:
@@ -131,9 +134,26 @@ export const EXPERIENCES: Experience[] = [
     location: 'Dhaka, Bangladesh',
     duration: '01/11/2026 – Current',
     bullets: [
-      'Develop, maintain and support 15+ production applications, including CRM, Laboratory Information Management Systems (LIMS) and online candidate portals.',
-      'Manage end-to-end software development, feature implementation and production deployments.',
+      'Develop, maintain, and support 15+ production applications, including enterprise CRMs for leading organizations (bti, Ratur Properties, Concord), Laboratory Information Management Systems (LIMS) including Central Police Headquarters Hospital, and online candidate portals.',
+      'Manage end-to-end software development, feature implementation, and production deployments.',
       'Troubleshoot production issues to maintain application reliability and operational stability.',
+    ],
+    keyProjects: [
+      {
+        name: 'Enterprise CRM Suite (bti, Ratur Properties, Concord)',
+        detail: 'Developed and maintained custom CRM modules for leading real estate and corporate enterprises.',
+        stack: ['Enterprise CRM', 'Production', 'Full-Stack'],
+      },
+      {
+        name: 'LIMS — Central Police Headquarters Hospital',
+        detail: 'Built and supported Laboratory Information Management System (LIMS) workflows for hospital diagnostics and lab operations.',
+        stack: ['LIMS', 'Healthcare', 'Production'],
+      },
+      {
+        name: 'Online Candidate Portals',
+        detail: 'Engineered and maintained scalable online candidate and recruitment portals across 15+ production systems.',
+        stack: ['Web Portal', 'Deployment', 'Support'],
+      },
     ],
   },
   {
