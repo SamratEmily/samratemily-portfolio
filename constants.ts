@@ -385,41 +385,6 @@ export const FEATURED_PROJECTS: Project[] = [
     domain: 'github.com/SamratEmily/laundry-pos-system',
     accent: 'blue',
   },
-  {
-    slug: 'buddy-script',
-    title: 'Buddy Script — Social Platform',
-    subtitle: 'Full-Stack Social Media App',
-    category: 'personal',
-    technologies: ['LARAVEL', 'REACT.JS', 'MYSQL'],
-    description: 'Full-stack social media platform built with Laravel, React.js, Tailwind CSS, and MySQL.',
-    kpis: [
-      { label: 'Stack', value: 'Laravel + React' },
-      { label: 'Features', value: 'Feed & Social' },
-      { label: 'Database', value: 'MySQL' },
-      { label: 'Type', value: 'Open Source' },
-    ],
-    link: 'https://github.com/SamratEmily/buddy-script/',
-    domain: 'github.com/SamratEmily/buddy-script',
-    accent: 'purple',
-  },
-  {
-    slug: 'sohoj-biye',
-    title: 'Sohoj Biye & Donation Platform',
-    subtitle: 'Laravel + React Web Apps',
-    category: 'personal',
-    technologies: ['LARAVEL', 'REACT.JS', 'TAILWIND'],
-    description:
-      'Matrimonial platform with strong privacy & profile verification (Sohoj Biye), plus a non-profit Donation Campaign Platform.',
-    kpis: [
-      { label: 'Stack', value: 'Laravel + React' },
-      { label: 'Security', value: 'Verification' },
-      { label: 'UI', value: 'Tailwind CSS' },
-      { label: 'Type', value: 'Open Source' },
-    ],
-    link: 'https://github.com/samratEmily/sohoj-biye/',
-    domain: 'github.com/samratEmily/sohoj-biye',
-    accent: 'teal',
-  },
 ];
 
 export const PROBLEM_SOLVING = {
