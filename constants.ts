@@ -322,6 +322,34 @@ export const FEATURED_PROJECTS: Project[] = [
     accent: 'teal',
   },
   {
+    slug: 'real-estate-crm',
+    title: 'Real Estate CRM',
+    subtitle: 'Property & Lead Management Platform',
+    category: 'live',
+    technologies: ['LARAVEL', 'TYPESCRIPT', 'REACT', 'DOCKER'],
+    description:
+      'A full-stack Real Estate CRM platform engineered with Laravel, TypeScript/React, and Docker to streamline property listings, client leads, follow-ups, and sales pipelines.',
+    highlights: [
+      'Property inventory, project/unit listings, and client lead management.',
+      'Sales pipeline tracking, follow-ups, and agent workflow automation.',
+      'TypeScript frontend with Laravel backend and Dockerized deployment.',
+    ],
+    kpis: [
+      { label: 'Backend', value: 'Laravel PHP' },
+      { label: 'Frontend', value: 'TypeScript' },
+      { label: 'Deployment', value: 'Docker' },
+      { label: 'Category', value: 'Enterprise CRM' },
+    ],
+    architecture: [
+      'Modular Laravel backend with Blade/API architecture for leads, properties, and role-based workflows.',
+      'TypeScript-powered frontend interface for fast pipeline management and reporting.',
+      'Containerized with Docker for consistent staging and production deployments.',
+    ],
+    link: 'https://github.com/Beacon-Soft-Ltd/realstate-crm',
+    domain: 'github.com/Beacon-Soft-Ltd/realstate-crm',
+    accent: 'indigo',
+  },
+  {
     slug: 'fajrfair',
     title: 'FajrFair — Online Books Store',
     subtitle: 'Figma-to-WooCommerce E-Commerce',
