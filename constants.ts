@@ -135,26 +135,8 @@ export const EXPERIENCES: Experience[] = [
     location: 'Dhaka, Bangladesh',
     duration: '01/11/2026 – Current',
     bullets: [
-      'Own the complete software lifecycle from product development to production across 15+ applications, including enterprise CRMs for leading organizations (bti, Ratul Properties, Concord), Laboratory Information Management Systems (LIMS) including Central Police Headquarters Hospital, and online candidate portals.',
-      'Architect and build new product features, manage end-to-end engineering, and oversee production deployments and server operations.',
-      'Troubleshoot and resolve production issues to ensure high reliability, performance, and operational stability.',
-    ],
-    keyProjects: [
-      {
-        name: 'Enterprise CRM Suite (bti, Ratul Properties, Concord)',
-        detail: 'Built and maintained custom CRM modules from product development through production for leading real estate and corporate enterprises.',
-        stack: ['Enterprise CRM', 'Production', 'Full-Stack'],
-      },
-      {
-        name: 'LIMS — Central Police Headquarters Hospital',
-        detail: 'Developed and supported Laboratory Information Management System (LIMS) workflows for hospital diagnostics and lab operations.',
-        stack: ['LIMS', 'Healthcare', 'Production'],
-      },
-      {
-        name: 'Online Candidate Portals',
-        detail: 'Engineered and deployed scalable online candidate and recruitment portals across 15+ production systems.',
-        stack: ['Web Portal', 'Deployment', 'Support'],
-      },
+      'Own the complete lifecycle from product development to production across 15+ applications — including enterprise CRMs for bti, Ratul Properties, and Concord, LIMS for Central Police Headquarters Hospital, and online candidate portals.',
+      'Architect new features, manage production deployments, and troubleshoot live issues to maintain high reliability and operational stability.',
     ],
   },
   {
@@ -164,11 +146,10 @@ export const EXPERIENCES: Experience[] = [
     location: 'Dhaka, Bangladesh',
     duration: '01/04/2026 – Current',
     bullets: [
-      'Designed and developed scalable, full-stack business management applications, including Gari Becho (Vehicle Dealership Management System), a Real Estate CRM, and a Laundry POS System.',
-      'Delivered customized web applications tailored to client and business requirements, including a professional portfolio website for a senior investigative journalist.',
-      'Managed end-to-end software development, from requirement analysis and database design to implementation and deployment.',
+      'Designed and delivered full-stack business platforms including Gari Becho (Vehicle Dealership Management), LenDen, a Real Estate CRM, a Laundry POS System, and an investigative journalist portfolio.',
+      'Managed end-to-end engineering from requirement analysis and database design to VPS deployment.',
     ],
-    technologies: ['Laravel', 'React.js', 'Inertia.js', 'PHP', 'JavaScript', 'REST APIs', 'MySQL', 'PostgreSQL', 'SQLite', 'Git'],
+    technologies: ['Laravel', 'React.js', 'Inertia.js', 'PHP', 'TypeScript', 'REST APIs', 'MySQL', 'PostgreSQL', 'Docker'],
   },
   {
     role: 'Software Engineer / Developer',
@@ -177,37 +158,8 @@ export const EXPERIENCES: Experience[] = [
     location: 'Dhaka, Bangladesh',
     duration: '02/05/2024 – 31/03/2026',
     bullets: [
-      'Extended core functionalities of WooCommerce, Dokan, wePOS and WP Project Manager.',
-      'Developed and tested REST APIs for mobile applications and management systems (tested with Postman).',
-      'Built custom plugin modules for project, HR, community and portfolio management.',
-      'Translated Figma designs into responsive e-commerce applications and contributed to 25+ e-commerce websites.',
-    ],
-    keyProjects: [
-      {
-        name: 'FajrFair (Online Books Store)',
-        detail: 'Converted Figma design into a full multi-page e-commerce platform with HTML/CSS/JS/PHP/MySQL and WooCommerce.',
-        stack: ['HTML', 'CSS', 'JS', 'PHP', 'MySQL', 'WooCommerce'],
-      },
-      {
-        name: 'Booxos',
-        detail: 'Integrated Vue.js for PDF generation (vue-html2pdf) and customized WooCommerce/wePOS/Dokan settings.',
-        stack: ['WordPress', 'Vue.js', 'WooCommerce', 'wePOS', 'Dokan'],
-      },
-      {
-        name: 'SoHa-Living',
-        detail: 'Developed multiple REST APIs for project management, HR, community, and portfolio management.',
-        stack: ['WordPress', 'PHP', 'REST API'],
-      },
-      {
-        name: 'Exernium',
-        detail: 'Created custom REST APIs to extend WooCommerce and Dokan for mobile app usage.',
-        stack: ['WooCommerce', 'Dokan', 'REST API', 'Postman'],
-      },
-      {
-        name: 'Bazaarica-Kozmetica',
-        detail: 'Extended features of WooCommerce and Dokan plugins.',
-        stack: ['WooCommerce', 'Dokan', 'PHP'],
-      },
+      'Extended WooCommerce, Dokan, wePOS, and WP Project Manager across 25+ production e-commerce websites (including FajrFair, Booxos, and Bazaarica-Kozmetica).',
+      'Developed and tested custom REST APIs (Postman) for mobile apps, HR, project, community, and portfolio systems (SoHa-Living, Exernium).',
     ],
   },
 ];
