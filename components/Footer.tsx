@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { PERSONAL_INFO, WORDPRESS_PLUGINS } from '../constants';
 import { navigate } from '../router';
+import BrandLogo from './BrandLogo';
 
 const Footer: React.FC = () => {
   const [dhakaTime, setDhakaTime] = useState('');
@@ -34,12 +35,7 @@ const Footer: React.FC = () => {
           {/* Left Brand & Plugins */}
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
-              <span
-                className="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-sm text-white"
-                style={{ background: 'linear-gradient(135deg, #702fff 0%, #910bfc 100%)' }}
-              >
-                {PERSONAL_INFO.initials}
-              </span>
+              <BrandLogo size={40} className="rounded-[12px]" />
               <div>
                 <div className="font-display font-bold text-lg leading-tight">{PERSONAL_INFO.name}</div>
                 <div className="text-xs" style={{ color: 'var(--footer-muted)' }}>

@@ -7,7 +7,7 @@ const HeroSection: React.FC = () => {
     <section
       id="home"
       aria-label="Hero"
-      className="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden hero-grid-bg border-b border-[var(--border-muted)]"
+      className="relative pt-24 pb-20 md:pt-28 md:pb-16 overflow-hidden hero-grid-bg border-b border-[var(--border-muted)]"
     >
       {/* Architectural side crosshair rails */}
       <div className="pointer-events-none absolute inset-y-0 left-4 lg:left-10 hidden md:flex flex-col justify-between py-24 text-[var(--text-muted)] opacity-35 select-none font-mono text-xs">
@@ -81,7 +81,7 @@ const HeroSection: React.FC = () => {
         </div>
 
         {/* Bottom Split: Left #OPENTOWORK + Tagline | Right KPIs + Water-Wave CTA */}
-        <div className="relative z-20 -mt-6 md:-mt-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+        <div className="relative z-20 mt-6 md:-mt-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
           <div className="max-w-sm space-y-3.5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-display font-bold tracking-wider uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />

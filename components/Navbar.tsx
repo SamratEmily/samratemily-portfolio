@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PERSONAL_INFO } from '../constants';
 import { navigate } from '../router';
+import BrandLogo from './BrandLogo';
 import type { ThemeMode } from '../types';
 
 interface NavbarProps {
@@ -67,28 +68,23 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onThemeChange, pathname }) => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-colors">
+    <header className="fixed top-0 left-0 right-0 z-50 transition-colors bg-[var(--bg-page)]/85 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none">
       <div className="max-w-[1170px] mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-4">
-        {/* Left Brand Monogram */}
+        {/* Left Personal Brand Logo (borderless, clean) */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             navigate('/');
           }}
-          className="flex items-center gap-3 group shrink-0 glass-pill pl-1.5 pr-4 py-1.5 rounded-full shadow-sm"
+          className="flex items-center gap-3 group shrink-0 py-1"
         >
-          <span
-            className="w-9 h-9 rounded-full flex items-center justify-center font-display font-bold text-xs text-white shadow-md transition-transform group-hover:scale-105"
-            style={{ background: 'linear-gradient(135deg, #702fff 0%, #910bfc 100%)' }}
-          >
-            {PERSONAL_INFO.initials}
-          </span>
-          <span className="leading-tight hidden sm:block">
-            <span className="block font-display font-bold text-sm tracking-tight text-[var(--text-primary)]">
+          <BrandLogo size={40} className="shadow-lg shadow-[#702fff]/25 rounded-[12px] transition-transform duration-200 group-hover:scale-105" />
+          <span className="leading-tight">
+            <span className="block font-display font-bold text-base tracking-tight text-[var(--text-primary)]">
               {PERSONAL_INFO.shortName}
             </span>
-            <span className="block text-[10px] font-medium text-[var(--text-muted)]">
+            <span className="block text-[11px] font-medium text-[var(--text-muted)]">
               {PERSONAL_INFO.role}
             </span>
           </span>
@@ -129,18 +125,18 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onThemeChange, pathname }) => {
           })}
         </nav>
 
-        {/* Right Theme Switcher + Mobile Menu */}
-        <div className="flex items-center gap-2">
+        {/* Right Theme Switcher + Mobile Menu (borderless, clean) */}
+        <div className="flex items-center gap-1.5">
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setThemeOpen((prev) => !prev)}
               aria-label="Choose theme"
               aria-expanded={themeOpen}
-              className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[var(--text-primary)] hover:border-[var(--ai-purple)] transition-colors"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-raised)] transition-colors"
               title="Choose theme"
             >
-              <ThemeIcon mode={theme} className="w-[18px] h-[18px]" />
+              <ThemeIcon mode={theme} className="w-[19px] h-[19px]" />
             </button>
 
             {themeOpen && (
@@ -186,11 +182,11 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onThemeChange, pathname }) => {
             )}
           </div>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile Hamburger (borderless) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[var(--text-primary)]"
+            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-raised)] transition-colors"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
