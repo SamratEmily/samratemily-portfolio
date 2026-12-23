@@ -68,9 +68,12 @@ async function generateWithGemini(messages) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
 
-  const isVertexKey = apiKey.startsWith('AQ.');
-  const ai = isVertexKey ? new GoogleGenAI({ vertexai: true, apiKey }) : new GoogleGenAI({ apiKey });
-  const models = [process.env.GEMINI_MODEL || 'gemini-2.5-flash', 'gemini-2.0-flash'];
+  const ai = new GoogleGenAI({ apiKey });
+  const models = [
+    process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-2.5-flash',
+  ];
 
   for (const model of models) {
     try {
