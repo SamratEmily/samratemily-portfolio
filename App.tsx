@@ -59,11 +59,11 @@ const App: React.FC = () => {
     return (
       <>
         <HeroSection />
-        <SkillsSection />
-        <PluginsSection />
         <ExperienceSection />
-        <PublicationsSection />
         <ProjectsSection />
+        <PluginsSection />
+        <PublicationsSection />
+        <SkillsSection />
         <AchievementsSection />
 
         {/* Pre-Footer CTA & Contact Section */}
