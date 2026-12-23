@@ -159,7 +159,8 @@ export const EXPERIENCES: Experience[] = [
   },
   {
     role: 'Freelance Full-Stack Software Engineer & Product Developer',
-    company: 'Self-employed',
+    company: 'Beacon Soft Ltd. (Freelance & Product Studio)',
+    companyUrl: 'https://beaconsoftltd.samratemily.com/',
     location: 'Dhaka, Bangladesh',
     duration: '01/04/2026 – Current',
     bullets: [
