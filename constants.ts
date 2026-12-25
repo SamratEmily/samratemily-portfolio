@@ -83,6 +83,8 @@ export const WORDPRESS_PLUGINS: WordPressPlugin[] = [
   {
     name: 'Mailkeep',
     slug: 'mailkeep',
+    version: 'v1.3.1',
+    banner: '/assets/plugins/mailkeep-banner.jpg',
     description: 'Logs, monitors, and manages all emails triggered by wp_mail() for reliable WordPress and WooCommerce email auditing.',
     badge: 'WordPress.org Plugin',
     link: 'https://wordpress.org/plugins/mailkeep/',
@@ -98,6 +100,8 @@ export const WORDPRESS_PLUGINS: WordPressPlugin[] = [
   {
     name: 'Cachelume',
     slug: 'cachelume',
+    version: 'v1.0.0',
+    banner: '/assets/plugins/cachelume-banner.png',
     description: 'Website performance optimization through intelligent page caching and HTML, CSS, and JS code minification.',
     badge: 'WordPress.org Plugin',
     link: 'https://wordpress.org/plugins/cachelume/',
@@ -113,6 +117,8 @@ export const WORDPRESS_PLUGINS: WordPressPlugin[] = [
   {
     name: 'PathGuard Redirects',
     slug: 'pathguard-redirects',
+    version: 'v1.1.0',
+    banner: '/assets/plugins/pathguard-redirects-banner.png',
     description: 'URL access restriction and custom redirection management — a lightweight alternative to Wordfence for URL control.',
     badge: 'WordPress.org Plugin',
     link: 'https://wordpress.org/plugins/pathguard-redirects/',
@@ -291,6 +297,11 @@ export const FEATURED_PROJECTS: Project[] = [
     link: 'https://www.mdjahidul.com/',
     domain: 'mdjahidul.com',
     accent: 'blue',
+    previewImage: '/assets/projects/journalist-portfolio/home.jpg',
+    gallery: [
+      { src: '/assets/projects/journalist-portfolio/home.jpg', caption: 'Editorial Hero & Investigative Journalist Portfolio' },
+      { src: '/assets/projects/journalist-portfolio/stories.jpg', caption: 'Featured Investigations, Stories & Outlet Taxonomy' },
+    ],
   },
   {
     slug: 'lenden',

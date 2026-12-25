@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { WORDPRESS_PLUGINS, PERSONAL_INFO } from '../constants';
 import { navigate } from '../router';
 
@@ -23,6 +23,7 @@ const valuePillars = [
 
 const PluginsPage: React.FC = () => {
   const featured = WORDPRESS_PLUGINS[0];
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
 
   return (
     <div className="pt-28 pb-16">
@@ -91,8 +92,13 @@ const PluginsPage: React.FC = () => {
       <section className="py-16 md:py-20 border-b border-[var(--border-muted)]">
         <div className="max-w-[1170px] mx-auto px-4 sm:px-6">
           <div className="theme-card rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <span className="eyebrow block">FEATURED PLUGIN</span>
+            <div className="lg:col-span-6 space-y-5">
+              <div className="flex items-center gap-2.5">
+                <span className="eyebrow">FEATURED PLUGIN</span>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-display font-bold bg-[#702fff]/15 text-[var(--accent-text)]">
+                  {featured.version}
+                </span>
+              </div>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[var(--text-primary)]">
                 {featured.name}
               </h2>
@@ -133,8 +139,8 @@ const PluginsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Browser Mockup Preview */}
-            <div className="lg:col-span-5">
+            {/* Browser Mockup Preview with Real Official Banner */}
+            <div className="lg:col-span-6">
               <div className="rounded-2xl border border-[var(--border-muted)] bg-[var(--bg-raised)] overflow-hidden shadow-xl">
                 <div className="px-4 py-3 border-b border-[var(--border-muted)] flex items-center justify-between">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -146,26 +152,27 @@ const PluginsPage: React.FC = () => {
                     wordpress.org/plugins/{featured.slug}
                   </span>
                 </div>
-                <div className="p-6 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-display font-bold text-lg"
-                      style={{ background: 'linear-gradient(135deg, #702fff 0%, #910bfc 100%)' }}
-                    >
-                      MK
-                    </div>
-                    <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-500">
-                      Official WP.org
+                <button
+                  type="button"
+                  onClick={() => setLightbox({ src: featured.banner, title: `${featured.name} (${featured.version})` })}
+                  className="block w-full overflow-hidden group"
+                  aria-label={`Preview ${featured.name} banner`}
+                >
+                  <img
+                    src={featured.banner}
+                    alt={`${featured.name} WordPress.org official banner`}
+                    className="w-full aspect-[3/1] object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </button>
+                <div className="p-5 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-[var(--accent-text)]">wp_mail() hook → Admin Log</span>
+                    <span className="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-500/15 text-emerald-500">
+                      Tested WP 7.1+
                     </span>
                   </div>
-                  <div className="space-y-2">
-                    <div className="text-xs font-mono text-[var(--accent-text)]">wp_mail() hook → Admin Log</div>
-                    <div className="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-muted)] text-xs text-[var(--text-muted)] font-mono">
-                      [OK] Order #4812 confirmation sent · 12ms
-                    </div>
-                    <div className="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-muted)] text-xs text-[var(--text-muted)] font-mono">
-                      [OK] Password reset email logged · 9ms
-                    </div>
+                  <div className="p-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-muted)] text-xs text-[var(--text-muted)] font-mono">
+                    [OK] WooCommerce order confirmation logged · 12ms
                   </div>
                 </div>
               </div>
@@ -213,22 +220,32 @@ const PluginsPage: React.FC = () => {
                     </span>
                   </div>
 
+                  {/* Official WordPress.org Banner */}
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ src: plugin.banner, title: `${plugin.name} (${plugin.version})` })}
+                    className="relative block w-full aspect-[3/1] overflow-hidden border-b border-[var(--border-muted)] bg-[var(--bg-raised)] group"
+                    aria-label={`Enlarge ${plugin.name} banner`}
+                  >
+                    <img
+                      src={plugin.banner}
+                      alt={`${plugin.name} banner`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/75 text-white text-[10px] font-display font-bold">
+                      {plugin.version}
+                    </span>
+                  </button>
+
                   <div className="p-6">
-                    <div className="flex items-center gap-3.5 mb-4">
-                      <div
-                        className="w-11 h-11 rounded-xl flex items-center justify-center text-white font-display font-bold text-base shrink-0"
-                        style={{ background: 'linear-gradient(135deg, #702fff 0%, #910bfc 100%)' }}
-                      >
-                        {plugin.name.slice(0, 2).toUpperCase()}
-                      </div>
-                      <div>
-                        <h3 className="font-display font-bold text-xl text-[var(--text-primary)] leading-tight">
-                          {plugin.name}
-                        </h3>
-                        <span className="text-xs font-medium text-[var(--accent-text)]">
-                          {plugin.highlight}
-                        </span>
-                      </div>
+                    <div className="mb-3">
+                      <h3 className="font-display font-bold text-xl text-[var(--text-primary)] leading-tight">
+                        {plugin.name}
+                      </h3>
+                      <span className="text-xs font-medium text-[var(--accent-text)]">
+                        {plugin.highlight}
+                      </span>
                     </div>
 
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">
@@ -305,6 +322,36 @@ const PluginsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Lightbox Modal for Plugin Banners */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="max-w-4xl w-full space-y-3" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between text-white">
+              <span className="text-sm font-medium">{lightbox.title}</span>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm"
+                aria-label="Close preview"
+              >
+                ✕
+              </button>
+            </div>
+            <img
+              src={lightbox.src}
+              alt={lightbox.title}
+              className="w-full rounded-2xl border border-white/15 bg-black"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

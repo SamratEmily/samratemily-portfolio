@@ -22,6 +22,8 @@ export interface Project {
 export interface WordPressPlugin {
   name: string;
   slug: string;
+  version: string;
+  banner: string;
   description: string;
   badge: string;
   link: string;
