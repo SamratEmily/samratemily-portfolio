@@ -318,6 +318,10 @@ export const FEATURED_PROJECTS: Project[] = [
     link: 'https://lenden.samratemily.com/',
     domain: 'lenden.samratemily.com',
     accent: 'teal',
+    previewImage: '/assets/projects/lenden/home.jpg',
+    gallery: [
+      { src: '/assets/projects/lenden/home.jpg', caption: 'LenDen — Private Multi-Currency Debt & Loan Ledger (EN / বাংলা PWA)' },
+    ],
   },
   {
     slug: 'real-estate-crm',
