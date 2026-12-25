@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FEATURED_PROJECTS } from '../constants';
 import { navigate } from '../router';
 
@@ -8,6 +8,8 @@ interface ProjectDetailPageProps {
 
 const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) => {
   const project = FEATURED_PROJECTS.find((p) => p.slug === slug);
+  const [activeVideoIdx, setActiveVideoIdx] = useState(0);
+  const [lightboxImg, setLightboxImg] = useState<{ src: string; caption: string } | null>(null);
 
   if (!project) {
     return (
@@ -22,6 +24,8 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) => {
       </div>
     );
   }
+
+  const activeVideo = project.videos?.[activeVideoIdx] || project.videos?.[0];
 
   return (
     <div className="pt-28 pb-20">
@@ -91,6 +95,97 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) => {
           )}
         </div>
 
+        {/* Embedded Video Walkthroughs (YouTube / MP4) */}
+        {activeVideo && project.videos && (
+          <div className="theme-card rounded-3xl p-6 sm:p-8 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <span className="eyebrow block mb-1">LIVE DEMO</span>
+                <h2 className="font-display font-bold text-2xl text-[var(--text-primary)]">
+                  Video Walkthrough{project.videos.length > 1 ? 's' : ''}
+                </h2>
+              </div>
+
+              {project.videos.length > 1 && (
+                <div className="flex flex-wrap gap-1.5 p-1.5 rounded-full glass-pill self-start">
+                  {project.videos.map((v, idx) => {
+                    const isSelected = idx === activeVideoIdx;
+                    return (
+                      <button
+                        key={v.title}
+                        type="button"
+                        onClick={() => setActiveVideoIdx(idx)}
+                        className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all"
+                        style={
+                          isSelected
+                            ? { backgroundColor: 'var(--nav-active-bg)', color: 'var(--nav-active-text)' }
+                            : { color: 'var(--text-muted)' }
+                        }
+                      >
+                        {v.title}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[var(--border-muted)] bg-black">
+              {activeVideo.type === 'youtube' ? (
+                <iframe
+                  key={activeVideo.url}
+                  src={activeVideo.url}
+                  title={activeVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              ) : (
+                <video
+                  key={activeVideo.url}
+                  src={activeVideo.url}
+                  controls
+                  playsInline
+                  poster={project.previewImage}
+                  className="w-full h-full object-contain"
+                />
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Screenshots Gallery */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="theme-card rounded-3xl p-6 sm:p-8 mb-8">
+            <span className="eyebrow block mb-1">PRODUCT PREVIEW</span>
+            <h2 className="font-display font-bold text-2xl text-[var(--text-primary)] mb-5">
+              Interface Screenshots
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {project.gallery.map((img) => (
+                <button
+                  key={img.src}
+                  type="button"
+                  onClick={() => setLightboxImg(img)}
+                  className="group text-left rounded-2xl overflow-hidden border border-[var(--border-muted)] bg-[var(--bg-raised)] hover:border-[#702fff] transition-all"
+                >
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={img.src}
+                      alt={img.caption}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="px-3.5 py-2.5 text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
+                    {img.caption}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* 01 & 02 Sections */}
         <div className="grid md:grid-cols-2 gap-6">
           {project.highlights && project.highlights.length > 0 && (
@@ -128,6 +223,36 @@ const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug }) => {
           )}
         </div>
       </div>
+
+      {/* Lightbox Modal */}
+      {lightboxImg && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImg.caption}
+          onClick={() => setLightboxImg(null)}
+          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="max-w-5xl w-full space-y-3" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between text-white">
+              <span className="text-sm font-medium">{lightboxImg.caption}</span>
+              <button
+                type="button"
+                onClick={() => setLightboxImg(null)}
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm"
+                aria-label="Close preview"
+              >
+                ✕
+              </button>
+            </div>
+            <img
+              src={lightboxImg.src}
+              alt={lightboxImg.caption}
+              className="w-full max-h-[82vh] object-contain rounded-2xl border border-white/15 bg-black"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -219,6 +219,17 @@ export const FEATURED_PROJECTS: Project[] = [
     link: 'https://garibecho.com/',
     domain: 'garibecho.com',
     accent: 'purple',
+    previewImage: '/assets/projects/gari-becho/dashboard-en.webp',
+    gallery: [
+      { src: '/assets/projects/gari-becho/dashboard-en.webp', caption: 'Dealership Dashboard Overview' },
+      { src: '/assets/projects/gari-becho/buy-vehicle.webp', caption: 'Vehicle Purchase & Inventory Management' },
+      { src: '/assets/projects/gari-becho/due-alert.webp', caption: 'Installment & Due Alerts' },
+      { src: '/assets/projects/gari-becho/investor-sale.webp', caption: 'Investor Sale & Profit Settlement' },
+      { src: '/assets/projects/gari-becho/investors.webp', caption: 'Investor Accounts Ledger' },
+    ],
+    videos: [
+      { title: 'Gari Becho — Product Walkthrough', url: 'https://garibecho.com/videos/gari-becho-demo.mp4', type: 'mp4' },
+    ],
   },
   {
     slug: 'nine-ielts',
@@ -247,6 +258,12 @@ export const FEATURED_PROJECTS: Project[] = [
     link: 'https://nineielts.samratemily.com/',
     domain: 'nineielts.samratemily.com',
     accent: 'amber',
+    previewImage: '/assets/projects/nine-ielts/home.jpg',
+    gallery: [
+      { src: '/assets/projects/nine-ielts/home.jpg', caption: 'Nine IELTS — Computer-Delivered Prep Platform' },
+      { src: '/assets/projects/nine-ielts/modules.jpg', caption: 'Reading, Listening, Writing & Speaking Modules' },
+      { src: '/assets/projects/nine-ielts/calculator.jpg', caption: 'Interactive Band Score & CEFR Calculator' },
+    ],
   },
   {
     slug: 'journalist-portfolio',
@@ -329,6 +346,18 @@ export const FEATURED_PROJECTS: Project[] = [
     link: 'https://github.com/Beacon-Soft-Ltd/realstate-crm',
     domain: 'github.com/Beacon-Soft-Ltd/realstate-crm',
     accent: 'indigo',
+    previewImage: '/assets/projects/real-estate-crm/dashboard.webp',
+    gallery: [
+      { src: '/assets/projects/real-estate-crm/dashboard.webp', caption: 'Real Estate CRM Dashboard' },
+      { src: '/assets/projects/real-estate-crm/leads.webp', caption: 'Lead Pipeline & Follow-Up Management' },
+      { src: '/assets/projects/real-estate-crm/bookings.webp', caption: 'Property Bookings & Unit Allocation' },
+    ],
+    videos: [
+      { title: 'Admin Side', url: 'https://www.youtube-nocookie.com/embed/MUZsTwPDPlE', type: 'youtube' },
+      { title: 'Client Side', url: 'https://www.youtube-nocookie.com/embed/SwkltMoq28Y', type: 'youtube' },
+      { title: 'Access Management', url: 'https://www.youtube-nocookie.com/embed/PoSG-EStmHk', type: 'youtube' },
+      { title: 'CSD Workflow', url: 'https://www.youtube-nocookie.com/embed/adEsFGfe3y0', type: 'youtube' },
+    ],
   },
   {
     slug: 'fajrfair',
@@ -412,6 +441,17 @@ export const FEATURED_PROJECTS: Project[] = [
     link: 'https://github.com/SamratEmily/laundry-pos-system/',
     domain: 'github.com/SamratEmily/laundry-pos-system',
     accent: 'blue',
+    previewImage: '/assets/projects/laundry-pos/hero.webp',
+    gallery: [
+      { src: '/assets/projects/laundry-pos/hero.webp', caption: 'Laundry POS System Overview' },
+      { src: '/assets/projects/laundry-pos/counter.webp', caption: 'Counter Billing & Order Entry' },
+      { src: '/assets/projects/laundry-pos/receipt-payment.webp', caption: 'Receipt & Payment Processing' },
+      { src: '/assets/projects/laundry-pos/order-desk.webp', caption: 'Order Desk & Status Tracking' },
+      { src: '/assets/projects/laundry-pos/daily-closing.webp', caption: 'Daily Closing & Revenue Summary' },
+    ],
+    videos: [
+      { title: 'Laundry Counter Demo', url: 'https://www.youtube-nocookie.com/embed/2nDoCyJfU0Q', type: 'youtube' },
+    ],
   },
 ];
 

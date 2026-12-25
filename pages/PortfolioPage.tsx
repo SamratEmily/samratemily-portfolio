@@ -83,6 +83,22 @@ const PortfolioPage: React.FC = () => {
                     aria-hidden="true"
                   />
 
+                  {proj.previewImage && (
+                    <div className="relative h-44 overflow-hidden border-b border-[var(--border-muted)] bg-[var(--bg-raised)]">
+                      <img
+                        src={proj.previewImage}
+                        alt={`${proj.title} preview`}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                      {proj.videos && proj.videos.length > 0 && (
+                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm text-white text-[10px] font-display font-bold uppercase tracking-wider flex items-center gap-1">
+                          <span className="text-[#a855f7]">▶</span> Demo Video
+                        </span>
+                      )}
+                    </div>
+                  )}
+
                   <div className="p-6 flex-1 flex flex-col relative z-10">
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span className="px-3 py-1 rounded-full text-[10px] font-display font-bold tracking-widest uppercase bg-[var(--bg-raised)] border border-[var(--border-muted)] text-[var(--accent-text)]">

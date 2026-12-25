@@ -14,6 +14,9 @@ export interface Project {
   accent?: 'purple' | 'blue' | 'amber' | 'teal' | 'indigo' | 'rose';
   kpis?: { label: string; value: string }[];
   architecture?: string[];
+  previewImage?: string;
+  gallery?: { src: string; caption: string }[];
+  videos?: { title: string; url: string; type: 'youtube' | 'mp4' }[];
 }
 
 export interface WordPressPlugin {
