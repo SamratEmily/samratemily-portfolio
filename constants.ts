@@ -221,6 +221,34 @@ export const FEATURED_PROJECTS: Project[] = [
     accent: 'purple',
   },
   {
+    slug: 'nine-ielts',
+    title: 'Nine IELTS',
+    subtitle: 'AI-Powered IELTS Prep & Mock Exam Platform',
+    category: 'live',
+    technologies: ['REACT', 'TYPESCRIPT', 'AI SCORING', 'FULL-STACK'],
+    description:
+      'A computer-delivered IELTS preparation platform for Academic and General Training with full 2h 45m mock simulations, AI rubric evaluation, and an interactive band score calculator.',
+    highlights: [
+      'Full 4-module exam suite: Reading (split-screen + highlighting), Listening (4-part audio), Writing (AI 4-criterion scoring), and Speaking (browser mic voice simulation + AI transcript).',
+      '2h 45m Full Mock Simulation Center with server-enforced timers, autosave, and composite overall band reports.',
+      'Interactive IELTS Overall Band Score & CEFR Calculator plus progress and weakness tracking.',
+    ],
+    kpis: [
+      { label: 'Modules', value: '4 Skills' },
+      { label: 'Mock Exam', value: '2h 45m Sim' },
+      { label: 'Evaluation', value: 'AI Rubric' },
+      { label: 'Status', value: 'Live Prod' },
+    ],
+    architecture: [
+      'Computer-delivered exam UI with split-screen reading workspace, audio section controls, live word counters, and browser microphone voice capture.',
+      'Server-enforced exam timing and persistent autosave across page refreshes and disconnects.',
+      'AI-powered Writing & Speaking evaluation generating 4-criterion band scores, inline annotations, and transcripts.',
+    ],
+    link: 'https://nineielts.samratemily.com/',
+    domain: 'nineielts.samratemily.com',
+    accent: 'amber',
+  },
+  {
     slug: 'journalist-portfolio',
     title: 'Journalist Portfolio',
     subtitle: 'Investigative Journalist Platform',
