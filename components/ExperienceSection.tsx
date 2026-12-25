@@ -1,7 +1,18 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { EXPERIENCES, EDUCATION, PERSONAL_INFO } from '../constants';
 
 const ExperienceSection: React.FC = () => {
+  const [showCeremonyLightbox, setShowCeremonyLightbox] = useState(false);
+
+  useEffect(() => {
+    if (!showCeremonyLightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowCeremonyLightbox(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showCeremonyLightbox]);
+
   return (
     <section id="experience" className="py-20 md:py-24 border-t border-[var(--border-muted)]">
       <div className="max-w-[1170px] mx-auto px-4 sm:px-6">
@@ -117,6 +128,35 @@ const ExperienceSection: React.FC = () => {
                 {EDUCATION.institution} · {EDUCATION.location}
               </p>
 
+              {EDUCATION.ceremonyPhoto && (
+                <figure className="mb-5">
+                  <button
+                    type="button"
+                    onClick={() => setShowCeremonyLightbox(true)}
+                    className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-muted)] bg-[var(--bg-raised)] text-left focus:outline-none focus:ring-2 focus:ring-[#702fff]"
+                    aria-label="View graduation ceremony photo larger"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src={EDUCATION.ceremonyPhoto}
+                        alt={EDUCATION.ceremonyCaption || 'Graduation Ceremony'}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                    <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-display font-semibold tracking-wide bg-black/55 text-white backdrop-blur-sm border border-white/15">
+                      Expand ↗
+                    </span>
+                    {EDUCATION.ceremonyCaption && (
+                      <figcaption className="absolute bottom-2.5 left-3 right-3 text-[11px] font-medium text-white/95 leading-snug drop-shadow">
+                        {EDUCATION.ceremonyCaption}
+                      </figcaption>
+                    )}
+                  </button>
+                </figure>
+              )}
+
               <div className="p-4 rounded-xl bg-[var(--bg-raised)] border border-[var(--border-muted)] flex items-center justify-between mb-5">
                 <div>
                   <span className="block text-[11px] font-display font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -194,6 +234,38 @@ const ExperienceSection: React.FC = () => {
           </div>
         </div>
       </div>
+      {showCeremonyLightbox && EDUCATION.ceremonyPhoto && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={EDUCATION.ceremonyCaption || 'Graduation Ceremony Photo'}
+          onClick={() => setShowCeremonyLightbox(false)}
+        >
+          <div
+            className="relative max-w-4xl w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowCeremonyLightbox(false)}
+              className="absolute -top-11 right-0 px-3 py-1 rounded-full text-xs font-display font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors"
+            >
+              Close ✕
+            </button>
+            <img
+              src={EDUCATION.ceremonyPhoto}
+              alt={EDUCATION.ceremonyCaption || 'Graduation Ceremony'}
+              className="w-full max-h-[82vh] object-contain rounded-2xl border border-white/15 shadow-2xl"
+            />
+            {EDUCATION.ceremonyCaption && (
+              <p className="text-center text-xs sm:text-sm text-white/85 mt-3">
+                {EDUCATION.ceremonyCaption}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 };

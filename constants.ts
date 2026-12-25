@@ -519,6 +519,8 @@ export const EDUCATION: Education = {
     'Co-authored IEEE SPICSCON 2026 accepted deep learning & computer vision research',
     'Active competitive programmer & Programming Boot Camp Trainer at Comilla University',
   ],
+  ceremonyPhoto: '/assets/graduation-ceremony.jpg',
+  ceremonyCaption: 'Graduation Farewell Ceremony · Department of CSE, Comilla University',
   previousEducation: [
     {
       level: 'Higher Secondary Certificate (HSC)',

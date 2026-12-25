@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   PERSONAL_INFO,
   EXPERIENCES,
@@ -9,6 +9,17 @@ import {
 import { navigate } from '../router';
 
 const AboutPage: React.FC = () => {
+  const [showCeremonyLightbox, setShowCeremonyLightbox] = useState(false);
+
+  useEffect(() => {
+    if (!showCeremonyLightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowCeremonyLightbox(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showCeremonyLightbox]);
+
   return (
     <div className="pt-28 pb-20">
       {/* Cover Header & Profile */}
@@ -186,12 +197,44 @@ const AboutPage: React.FC = () => {
                 </a>
               </div>
 
-              <div className="p-4 rounded-xl bg-[var(--bg-raised)] border border-[var(--border-muted)]">
-                <div className="font-display font-bold text-lg text-[var(--text-primary)]">{EDUCATION.degree}</div>
-                <div className="text-sm text-[var(--accent-text)] mt-0.5">
-                  {EDUCATION.institution} · {EDUCATION.duration} · CGPA {EDUCATION.cgpa}/{EDUCATION.cgpaScale}
+              <div className="p-4 sm:p-5 rounded-xl bg-[var(--bg-raised)] border border-[var(--border-muted)] space-y-4">
+                <div>
+                  <div className="font-display font-bold text-lg text-[var(--text-primary)]">{EDUCATION.degree}</div>
+                  <div className="text-sm text-[var(--accent-text)] mt-0.5">
+                    {EDUCATION.institution} · {EDUCATION.duration} · CGPA {EDUCATION.cgpa}/{EDUCATION.cgpaScale}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5 mt-3">
+
+                {EDUCATION.ceremonyPhoto && (
+                  <figure>
+                    <button
+                      type="button"
+                      onClick={() => setShowCeremonyLightbox(true)}
+                      className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-muted)] bg-[var(--bg-card)] text-left focus:outline-none focus:ring-2 focus:ring-[#702fff]"
+                      aria-label="View graduation ceremony photo larger"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden">
+                        <img
+                          src={EDUCATION.ceremonyPhoto}
+                          alt={EDUCATION.ceremonyCaption || 'Graduation Ceremony'}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-display font-semibold tracking-wide bg-black/55 text-white backdrop-blur-sm border border-white/15">
+                        Expand ↗
+                      </span>
+                      {EDUCATION.ceremonyCaption && (
+                        <figcaption className="absolute bottom-3 left-3.5 right-3.5 text-xs font-medium text-white/95 leading-snug drop-shadow">
+                          {EDUCATION.ceremonyCaption}
+                        </figcaption>
+                      )}
+                    </button>
+                  </figure>
+                )}
+
+                <div className="flex flex-wrap gap-1.5">
                   {EDUCATION.coursework.map((c) => (
                     <span key={c} className="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-muted)] text-[var(--text-muted)]">
                       {c}
@@ -249,6 +292,39 @@ const AboutPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {showCeremonyLightbox && EDUCATION.ceremonyPhoto && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={EDUCATION.ceremonyCaption || 'Graduation Ceremony Photo'}
+          onClick={() => setShowCeremonyLightbox(false)}
+        >
+          <div
+            className="relative max-w-4xl w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowCeremonyLightbox(false)}
+              className="absolute -top-11 right-0 px-3 py-1 rounded-full text-xs font-display font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors"
+            >
+              Close ✕
+            </button>
+            <img
+              src={EDUCATION.ceremonyPhoto}
+              alt={EDUCATION.ceremonyCaption || 'Graduation Ceremony'}
+              className="w-full max-h-[82vh] object-contain rounded-2xl border border-white/15 shadow-2xl"
+            />
+            {EDUCATION.ceremonyCaption && (
+              <p className="text-center text-xs sm:text-sm text-white/85 mt-3">
+                {EDUCATION.ceremonyCaption}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

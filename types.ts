@@ -86,6 +86,8 @@ export interface Education {
   status: string;
   coursework: string[];
   highlights: string[];
+  ceremonyPhoto?: string;
+  ceremonyCaption?: string;
   previousEducation: {
     level: string;
     institution: string;
