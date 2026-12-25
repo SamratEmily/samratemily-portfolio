@@ -1,29 +1,41 @@
-# MD. Samrat Hossen - Portfolio
+# MD. Samrat Hossen — Portfolio
 
-A responsive portfolio website built with React, TypeScript, Tailwind CSS and Vite, featuring an AI career assistant powered by the Google Gemini API.
+Personal portfolio website for **MD. Samrat Hossen** (Full-Stack Software Engineer, WordPress/WooCommerce Plugin Developer & AI/ML Researcher), built with React 19, TypeScript, Tailwind CSS, and Vite.
 
-Live: https://samratemily.netlify.app/
+**Live:** [https://samratemily.com/](https://samratemily.com/)
 
 ## Features
 
-- **Responsive design** for phones, tablets and desktops
-- **Resume and certificate downloads**
-- **AI career assistant** that answers questions about my experience, served through a Netlify Function so the API key stays server-side
-- **Contact form** via Formspree
+- **Multi-page SPA navigation** (`/`, `/portfolio`, `/portfolio/:slug`, `/plugins`, `/research`, `/about-me`, `/contact-me`) powered by a lightweight History API router (`router.ts`)
+- **3 Theme Modes** — Dark, Light, and Reading modes persisted in `localStorage`
+- **Projects & Case Studies** — Featured full-stack and e-commerce projects (Gari Becho, Nine IELTS, Journalist Portfolio, LenDen, Real Estate CRM, Laundry POS, and weLabs/WooCommerce work) with preview screenshots, image galleries, and demo videos
+- **Official WordPress.org Plugins** — Dedicated showcase for published plugins (*Mailkeep*, *Cachelume*, *PathGuard Redirects*) with banners, feature breakdowns, and direct downloads
+- **Academic & Research Section** — IEEE SPICSCON 2026 accepted Deep Learning & Computer Vision publication, Comilla University CSE education with graduation ceremony lightbox, competitive programming achievements (1,500+ OJ problems solved), and academic references
+- **AI Career Assistant** — Interactive assistant powered by the Google Gemini API (`POST /api/ask`) that answers questions about experience, projects, and skills without exposing API keys client-side
+- **Resume & Certificate Downloads** — Direct PDF downloads for Resume and B.Sc. Certificate
+- **Contact Form** — Integrated via Formspree
 
 ## Project Structure
 
-```
-App.tsx                    Page layout and sections
-components/                Navbar, ContactForm, ProjectCard, AiAssistant, ...
-constants.ts               All portfolio content (experience, projects, skills, education)
-types.ts                   Shared TypeScript types
-services/geminiService.ts  Browser client for the assistant endpoint
-netlify/functions/ask.ts   Serverless function that calls Gemini (POST /api/ask)
-public/assets/             Resume, certificate and profile photo
+```text
+App.tsx                         Root layout, theme state, and route rendering
+router.ts                       Lightweight client-side router
+constants.ts                    Single source of truth for all portfolio content
+types.ts                        Shared TypeScript interfaces
+components/                     Section and UI components (Hero, Experience, Projects,
+                                Plugins, Publications, Skills, Achievements, Navbar,
+                                Footer, ContactForm, AiAssistant)
+pages/                          Full-page views (Portfolio, ProjectDetail, Plugins,
+                                Research, About, Contact)
+services/geminiService.ts       Frontend client for the AI assistant (/api/ask)
+server/ask-server.mjs           Node.js API server for VPS deployment of /api/ask
+netlify/functions/ask.ts        Netlify Function alternative for /api/ask
+public/assets/                  Resume, B.Sc. certificate, portraits, graduation photo,
+                                plugin banners, and project previews/galleries
+.github/workflows/deploy.yml    CI/CD pipeline: typecheck, build, and deploy to VPS
 ```
 
-To update content, edit `constants.ts`. The page and the AI assistant both read from it.
+To update portfolio content (experience, projects, plugins, publications, skills, or education), edit `constants.ts`—both the UI and the AI assistant read from it.
 
 ## Setup
 
@@ -31,40 +43,39 @@ To update content, edit `constants.ts`. The page and the AI assistant both read 
 npm install
 ```
 
-### Environment variables
+### Environment Variables
 
-The Gemini API key is only read by the Netlify Function. Never put it in a `VITE_*` variable or commit it.
+The Gemini API key is only read server-side (`server/ask-server.mjs` or `netlify/functions/ask.ts`). Never expose it in a `VITE_*` variable or commit `.env`.
 
 | Variable | Where | Required |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | Netlify → Site configuration → Environment variables | Yes |
+| `GEMINI_API_KEY` | VPS `.env` or Netlify Environment Variables | Yes (for AI assistant) |
 | `GEMINI_MODEL` | Same place; defaults to `gemini-2.5-flash` | No |
-
-For local development, put them in a `.env` file (git-ignored).
 
 ## Development
 
 ```bash
-npx netlify dev   # site + /api/ask function (needs GEMINI_API_KEY in .env)
-npm run dev       # site only; the assistant shows its fallback message
+npm run dev        # Start Vite dev server
+npx netlify dev    # Run frontend + Netlify /api/ask function locally
 ```
 
 ## Scripts
 
 ```bash
-npm run typecheck  # strict TypeScript check
-npm run build      # typecheck + production build to dist/
-npm run preview    # serve the production build
+npm run typecheck  # Strict TypeScript check (tsc --noEmit)
+npm run build      # Typecheck + production bundle to dist/
+npm run preview    # Preview the production build locally
 ```
 
 ## Deployment
 
-Netlify reads `netlify.toml`: it builds with `npm run build`, publishes `dist/`, and deploys the functions in `netlify/functions/`.
+- **Production VPS (`samratemily.com`):** Pushing to `develop` triggers `.github/workflows/deploy.yml`, which runs `npm ci && npm run build` in GitHub Actions, deploys to `/var/www/samratemily.com` over SSH, and smoke-tests `https://samratemily.com/` for HTTP `200`.
+- **Netlify (optional):** `netlify.toml` is also configured to build with `npm run build`, publish `dist/`, and serve `netlify/functions/`.
 
 ## Tech Stack
 
-- React 19, TypeScript
-- Tailwind CSS 3 (compiled at build time)
-- Vite
-- Netlify Functions + Google Gemini API (`@google/genai`)
-- Formspree
+- React 19 & TypeScript 5.8
+- Tailwind CSS 3 & Vite 6
+- Google Gemini API (`@google/genai`)
+- Formspree (`@formspree/react`)
+- GitHub Actions CI/CD
