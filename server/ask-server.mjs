@@ -19,7 +19,7 @@ Here is his verified background:
 - Skills: Laravel, PHP, Inertia.js, React.js, Vue.js, TypeScript, JavaScript, Tailwind CSS, MySQL, PostgreSQL, SQLite, REST APIs, WordPress Plugin Dev, WooCommerce, Dokan, Docker, Linux, Nginx, Git, Deep Learning, Computer Vision, MobileNetV2, TensorFlow, Keras.
 - Competitive Programming: 1,500+ problems solved (Codeforces, LeetCode, LightOJ, HackerRank, AtCoder, SPOJ, UVa), 150+ online contests, 9+ national/regional contests (ICPC Dhaka Regional, NCPC), Programming Boot Camp Trainer at Comilla University. Ranks: 7th CoU Intra 2019, 12th NWU CSE FEST 2023, 12th Intra CoU 2020, 17th Britannia IUPC 2020, 45th CUET Tech Carnival 2021, 137th NCPC 2023.
 - Education: B.Sc Engineering in CSE, Comilla University (03/2018 – 01/2024, CGPA 3.71/4.00). Languages: Bengali (Native), English (C1 Proficient).
-- Contact: nayakemily50@gmail.com | +880 1833-249268 | https://samratemily.com/ | https://linkedin.com/in/samrat-hossen | https://github.com/SamratEmily
+- Contact: nayakemily50@gmail.com | +880 1833-249268 | https://samratemily.com/ | https://www.linkedin.com/in/samratemily | https://github.com/SamratEmily
 
 Answer concisely, accurately, and professionally as Samrat's assistant. Politely decline questions unrelated to Samrat's background.
 `;
@@ -43,7 +43,7 @@ function localFallbackAnswer(question) {
     return "Samrat has solved 1,500+ algorithmic problems across Codeforces, LeetCode, LightOJ, SPOJ, AtCoder, and UVa, competed in 150+ online & 9+ national/regional contests (ICPC Dhaka Regional, NCPC), and served as a Programming Boot Camp Trainer at Comilla University. Highlights: 7th CoU Intra 2019, 12th NWU CSE FEST 2023, 17th Britannia IUPC 2020.";
   }
   if (/(contact|email|phone|hire|available|reach|linkedin|github)/.test(q)) {
-    return "You can reach MD. Samrat Hossen directly at:\n• Email: nayakemily50@gmail.com\n• Phone: +880 1833-249268\n• LinkedIn: https://linkedin.com/in/samrat-hossen\n• GitHub: https://github.com/SamratEmily\nHe is open to top-tier engineering, freelance, and research opportunities.";
+    return "You can reach MD. Samrat Hossen directly at:\n• Email: nayakemily50@gmail.com\n• Phone: +880 1833-249268\n• LinkedIn: https://www.linkedin.com/in/samratemily\n• GitHub: https://github.com/SamratEmily\nHe is open to top-tier engineering, freelance, and research opportunities.";
   }
   if (/(education|university|cgpa|degree|study|comilla)/.test(q)) {
     return "Samrat holds a B.Sc Engineering in Computer Science & Engineering from Comilla University (2018–2024) with a CGPA of 3.71 / 4.00.";
