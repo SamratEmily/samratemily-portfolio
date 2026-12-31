@@ -27,7 +27,7 @@ export const PERSONAL_INFO = {
   portfolioUrl: 'https://samratemily.com/',
   coverPhoto: '/assets/cover-photo.jpg',
   heroPortrait: '/assets/hero-portrait.png',
-  resume: '/assets/Samrat_Hossen.pdf?v=20261231',
+  resume: '/assets/Samrat_Hossen.pdf?v=20261231b',
   certificate: '/assets/BSC_Certificate.pdf',
   heroTagline:
     'I build scalable Laravel & React web apps, WooCommerce & Dokan plugins, and AI-powered systems.',
