@@ -304,6 +304,42 @@ export const FEATURED_PROJECTS: Project[] = [
     ],
   },
   {
+    slug: 'afrin-laundry',
+    title: 'Afrin Laundry',
+    subtitle: '24/7 Luxury Hotel & Residential Laundry Platform (Makkah)',
+    category: 'live',
+    technologies: ['REACT', 'VITE', 'TAILWIND', 'PWA'],
+    description:
+      'A bilingual (English & Arabic RTL) Progressive Web App for Makkah’s 24/7 hotel and residential laundry service, built for Hajj and Umrah pilgrims with fragrance-free Ihram care, transparent SAR pricing, hotel pickup zones, and instant WhatsApp booking.',
+    highlights: [
+      'Bilingual English & Arabic (dir="rtl") hospitality web app with Cairo, Cormorant Garamond, and Plus Jakarta Sans typography plus PWA install support.',
+      'Interactive 4-slide hero showcase, 6 specialized service suites (Dry Cleaning, Steam Ironing, Wash & Fold, 100% Fragrance-Free Pure Ihram Care, Stain Removal, 24/7 Free Pickup), and 60-Min to 24-Hour turnaround tiers.',
+      'Transparent per-kg packages (Basic 12 SAR/kg, Premium 18 SAR/kg, VIP 25 SAR/kg) alongside Hajj & Umrah special item pricing (Ihram, Thobe, Abaya, Bed Sheets).',
+      'Makkah service coverage across Clock Tower, Jabal Omar, Ajyad, Aziziyah, Misfalah, and Shisha with an interactive hotel pickup checker, embedded Google Maps, and one-click address copy.',
+      'Frictionless WhatsApp-first booking flow with pre-filled service, package, and hotel room inquiry messages, QR code card, 6-item FAQ accordion, and pilgrim reviews.',
+    ],
+    kpis: [
+      { label: 'Languages', value: 'EN / العربية' },
+      { label: 'Availability', value: '24/7 Pickup' },
+      { label: 'App Type', value: 'Bilingual PWA' },
+      { label: 'Status', value: 'Live Prod' },
+    ],
+    architecture: [
+      'React + Vite single-page application styled with Tailwind CSS in a Warm Ivory, Deep Emerald, and Brushed Gold luxury hospitality design system.',
+      'Dynamic EN/AR localization engine switching document language, RTL layout direction, and floating action controls seamlessly.',
+      'Installable PWA with web manifest, custom install instruction modal, Schema.org DryCleaningOrLaundry JSON-LD structured data, and Open Graph/Twitter SEO tags.',
+      'WhatsApp-first conversion pipeline generating pre-filled pickup requests with selected packages, hotel names, and room details alongside Google Maps navigation.',
+    ],
+    link: 'https://afrinlaundry.com/',
+    domain: 'afrinlaundry.com',
+    accent: 'amber',
+    previewImage: '/assets/projects/afrin-laundry/home.jpg',
+    gallery: [
+      { src: '/assets/projects/afrin-laundry/home.jpg', caption: 'Afrin Laundry — Luxury Makkah Hotel Laundry Hero & 4-Slide Showcase' },
+      { src: '/assets/projects/afrin-laundry/pricing.jpg', caption: 'Transparent Per-Kg Packages (Basic, Premium & VIP in SAR)' },
+    ],
+  },
+  {
     slug: 'lenden',
     title: 'LenDen',
     subtitle: 'Debt & Transaction Management Platform',

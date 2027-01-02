@@ -8,7 +8,7 @@ Personal portfolio website for **MD. Samrat Hossen** (Full-Stack Software Engine
 
 - **Multi-page SPA navigation** (`/`, `/portfolio`, `/portfolio/:slug`, `/plugins`, `/research`, `/about-me`, `/contact-me`) powered by a lightweight History API router (`router.ts`)
 - **3 Theme Modes** — Dark, Light, and Reading modes persisted in `localStorage`
-- **Projects & Case Studies** — Featured full-stack and e-commerce projects (Gari Becho, Nine IELTS, Journalist Portfolio, LenDen, Real Estate CRM, Laundry POS, and weLabs/WooCommerce work) with preview screenshots, image galleries, and demo videos
+- **Projects & Case Studies** — Featured full-stack and e-commerce projects (Gari Becho, Nine IELTS, Journalist Portfolio, Afrin Laundry, LenDen, Real Estate CRM, Laundry POS, and weLabs/WooCommerce work) with preview screenshots, image galleries, and demo videos
 - **Official WordPress.org Plugins** — Dedicated showcase for published plugins (*Mailkeep*, *Cachelume*, *PathGuard Redirects*) with banners, feature breakdowns, and direct downloads
 - **Academic & Research Section** — IEEE SPICSCON 2026 accepted Deep Learning & Computer Vision publication, Comilla University CSE education with graduation ceremony lightbox, competitive programming achievements (1,500+ OJ problems solved), and academic references
 - **AI Career Assistant** — Interactive assistant powered by the Google Gemini API (`POST /api/ask`) that answers questions about experience, projects, and skills without exposing API keys client-side
