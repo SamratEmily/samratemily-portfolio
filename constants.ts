@@ -439,28 +439,6 @@ export const FEATURED_PROJECTS: Project[] = [
     ],
   },
   {
-    slug: 'fajrfair',
-    title: 'FajrFair — Online Books Store',
-    subtitle: 'Figma-to-WooCommerce E-Commerce',
-    category: 'professional',
-    technologies: ['WOOCOMMERCE', 'PHP', 'MYSQL'],
-    description:
-      'Converted Figma design into a full multi-page e-commerce platform with HTML/CSS/JS/PHP/MySQL and WooCommerce.',
-    tools: ['Figma', 'WooCommerce'],
-    kpis: [
-      { label: 'Design Source', value: 'Figma' },
-      { label: 'Platform', value: 'WooCommerce' },
-      { label: 'Checkout', value: 'Custom Flow' },
-      { label: 'Role', value: 'weLabs Ltd.' },
-    ],
-    architecture: [
-      'Pixel-accurate Figma-to-WordPress/WooCommerce storefront implementation.',
-      'Optimized book catalog browsing, search, and streamlined multi-page checkout.',
-    ],
-    domain: 'fajrfair.com',
-    accent: 'amber',
-  },
-  {
     slug: 'booxos',
     title: 'Booxos',
     subtitle: 'Vue.js PDF & Multi-Vendor Suite',
